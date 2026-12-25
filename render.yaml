@@ -2,7 +2,7 @@ services:
   - type: web
     name: cybertrack-api
     runtime: node
-    buildCommand: npm ci && npm run build --workspace=@cybertrack/server
+    buildCommand: npm ci --include=dev && npm run build --workspace=@cybertrack/server
     startCommand: npm run start --workspace=@cybertrack/server
     healthCheckPath: /api/health
     envVars:
