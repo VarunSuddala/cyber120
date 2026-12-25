@@ -45,4 +45,4 @@ The API uses credentialed cookies in production. Set `CLIENT_ORIGIN` to the fina
 
 ## Analytics and notifications
 
-`GET /api/analytics/me` includes seven- and 30-day activity, category totals, phase completion, and planned-versus-recorded study time. `GET /api/analytics/groups/:groupId/history?days=30` returns daily leaderboard snapshots. The server captures one snapshot per group per UTC day near midnight. The authenticated `GET /api/notifications/stream` endpoint sends real-time notification events over server-sent events. Scheduled reminders use the account time zone from Settings and are deduplicated per user and reminder period.
+`GET /api/analytics/me` includes seven- and 30-day activity, category totals, phase completion, and planned-versus-recorded study time. `GET /api/analytics/groups/:groupId/history?days=30` returns daily leaderboard snapshots. The server captures one snapshot per group per UTC day near midnight. The authenticated `GET /api/notifications/stream` endpoint sends real-time notification events over server-sent events. Scheduled reminders use the account time zone from Settings and are deduplicated per user and reminder period..
