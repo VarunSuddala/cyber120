@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Check, CircleAlert, RotateCcw, Save } from 'lucide-react';
 
-const apiBase = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
+const apiBase = import.meta.env.DEV ? (import.meta.env.VITE_API_URL ?? 'http://localhost:4000') : '';
 
 export interface DayProgress {
   dayNumber: number;

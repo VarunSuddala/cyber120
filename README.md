@@ -37,11 +37,11 @@ The repository includes `render.yaml` for the Express API and `vercel.json` for 
 
 1. Create a MongoDB Atlas cluster and database user. Configure the Atlas network access list to allow the API host, then copy the database connection string.
 2. Deploy this repository to Render using the blueprint. Set `MONGODB_URI` to the Atlas connection string and set `CLIENT_ORIGIN` to the final Vercel HTTPS origin, without a trailing slash. Render generates `JWT_ACCESS_SECRET` from the blueprint.
-3. Deploy the repository to Vercel with the repository root as the project root. Set `VITE_API_URL` to the Render API origin, without a trailing slash.
+3. Deploy the repository to Vercel with the repository root as the project root. The Vercel rewrite proxies `/api/*` to `https://cyber120.onrender.com`, so production client requests stay on the Vercel origin and session cookies remain first-party. For a different Render service URL, update the API destination in `vercel.json`.
 4. After the API is live, run the curriculum import once with the production MongoDB URI: `npm run import:curriculum --workspace=server`. It is idempotent and seeds the shared curriculum catalogs.
 5. Confirm `https://<render-api-origin>/api/health` reports a connected database, then register two accounts, create a group, invite the second account, and verify that each account has independent progress.
 
-The API uses credentialed cookies in production, so the Vercel origin must exactly match `CLIENT_ORIGIN`. Use the final Vercel domain before testing authentication. Scheduled notification and leaderboard snapshot jobs run inside the API process; keep a single Render API instance unless the scheduler is moved to a distributed job runner.
+The API uses credentialed cookies in production. Set `CLIENT_ORIGIN` to the final Vercel HTTPS origin, without a trailing slash. Scheduled notification and leaderboard snapshot jobs run inside the API process; keep a single Render API instance unless the scheduler is moved to a distributed job runner.
 
 ## Analytics and notifications
 

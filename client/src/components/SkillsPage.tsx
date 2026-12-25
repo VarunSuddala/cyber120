@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CircleAlert, Save, Signal } from 'lucide-react';
 
-const apiBase = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
+const apiBase = import.meta.env.DEV ? (import.meta.env.VITE_API_URL ?? 'http://localhost:4000') : '';
 interface Skill { _id: string; skillArea: string; name: string; targetLevel: number; progress: { currentLevel?: number | null; evidence: string; knowledgeGap: string; nextImprovement: string } | null }
 interface Props { authenticated: boolean; onSignIn: () => void }
 

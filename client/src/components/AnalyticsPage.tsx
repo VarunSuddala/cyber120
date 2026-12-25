@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Activity, BarChart3, BookOpen, Clock3, FlaskConical } from 'lucide-react';
 
-const apiBase = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
+const apiBase = import.meta.env.DEV ? (import.meta.env.VITE_API_URL ?? 'http://localhost:4000') : '';
 interface Day { date: string; seconds: number }
 interface Analytics { completedDays: number; pendingDays: number; roadmapCompletionPercent: number; totalStudySeconds: number; studySessionCount: number; averageHoursPerRecordedDay: number; currentStreak: number; labsCompleted: number; lastThirtyDays: Day[]; categoryTotals: { category: string; seconds: number; sessions: number }[]; plannedStudySeconds: number; phaseCompletion: { phase: string; completedDays: number }[] }
 export default function AnalyticsPage({ authenticated, onSignIn }: { authenticated: boolean; onSignIn: () => void }) {

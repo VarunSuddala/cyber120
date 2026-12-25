@@ -22,7 +22,7 @@ interface CurrentUser { id: string; name: string; email: string; avatar?: string
 interface RoadmapDay { dayNumber: number; phase: string; topic: string; objectives: string; handsOnTask: string; weeklyReviewDue: boolean }
 interface StudyGroup { id: string; name: string; role: 'owner' | 'member' }
 interface PersonalAnalytics { completedDays: number; pendingDays: number; roadmapCompletionPercent: number; totalStudySeconds: number; currentStreak: number; labsCompleted: number; lastSevenDays: { date: string; seconds: number }[] }
-const apiBase = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
+const apiBase = import.meta.env.DEV ? (import.meta.env.VITE_API_URL ?? 'http://localhost:4000') : '';
 
 const sections = [
   { title: 'WORKSPACE', items: [

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CircleAlert, FolderKanban, Save } from 'lucide-react';
 
-const apiBase = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
+const apiBase = import.meta.env.DEV ? (import.meta.env.VITE_API_URL ?? 'http://localhost:4000') : '';
 interface Project { _id: string; name: string; priority: string; targetDays: string; scope: string; deliverables: string; progress: { status: string; githubUrl: string; evidenceUrl: string; nextAction: string; notes: string } | null }
 interface Props { authenticated: boolean; onSignIn: () => void }
 

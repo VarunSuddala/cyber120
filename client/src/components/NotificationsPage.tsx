@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bell, BellOff, Check, CircleAlert, ShieldCheck } from 'lucide-react';
 
-const apiBase = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
+const apiBase = import.meta.env.DEV ? (import.meta.env.VITE_API_URL ?? 'http://localhost:4000') : '';
 interface NotificationItem { _id: string; type: string; title: string; message: string; createdAt: string; readAt: string | null }
 interface Preferences { dailyReminders: boolean; missedDayReminders: boolean; weeklyReviewReminders: boolean; friendMilestones: boolean; streakUpdates: boolean; projectDeadlines: boolean; applicationFollowUps: boolean; browserNotifications: boolean }
 interface Props { authenticated: boolean; onSignIn: () => void }

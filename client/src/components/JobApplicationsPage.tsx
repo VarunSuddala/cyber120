@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { BriefcaseBusiness, CircleAlert, ExternalLink, Plus, Trash2 } from 'lucide-react';
 
-const apiBase = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
+const apiBase = import.meta.env.DEV ? (import.meta.env.VITE_API_URL ?? 'http://localhost:4000') : '';
 interface Application { _id: string; company: string; role: string; jobUrl: string; location: string; status: string; dateFound?: string | null; dateApplied?: string | null; followUpDate?: string | null; contact: string; keywords: string; resumeVersion: string; notes: string }
 interface Props { authenticated: boolean; onSignIn: () => void }
 const blank = { company: '', role: '', jobUrl: '', location: '', dateFound: '', status: 'to apply', dateApplied: '', followUpDate: '', contact: '', keywords: '', resumeVersion: '', notes: '' };

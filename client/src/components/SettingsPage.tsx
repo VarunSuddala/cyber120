@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Save, Settings2 } from 'lucide-react';
 
-const apiBase = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
+const apiBase = import.meta.env.DEV ? (import.meta.env.VITE_API_URL ?? 'http://localhost:4000') : '';
 export interface SettingsUser { id: string; name: string; email: string; avatar?: string; studyPlanStartDate?: string | null; timeZone?: string }
 
 export default function SettingsPage({ user, onSaved, dark, onThemeChange }: { user: SettingsUser; onSaved: (user: SettingsUser) => void; dark: boolean; onThemeChange: (dark: boolean) => void }) {

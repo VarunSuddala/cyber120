@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { BookOpenCheck, CircleAlert, ClipboardCheck, Save } from 'lucide-react';
 
-const apiBase = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
+const apiBase = import.meta.env.DEV ? (import.meta.env.VITE_API_URL ?? 'http://localhost:4000') : '';
 interface ReviewProgress { status: 'not started' | 'in progress' | 'completed'; score?: number | null; whatWentWell?: string; knowledgeGaps?: string; improvements?: string; applicationsCount?: number }
 interface ReviewTemplate { weekNumber: number; dayRange: string; theme: string; assessment: string; progress: ReviewProgress | null }
 interface Props { authenticated: boolean; onSignIn: () => void }

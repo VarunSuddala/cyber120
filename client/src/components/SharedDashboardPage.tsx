@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Activity, ArrowUpRight, BookOpen, UsersRound } from 'lucide-react';
 
-const apiBase = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
+const apiBase = import.meta.env.DEV ? (import.meta.env.VITE_API_URL ?? 'http://localhost:4000') : '';
 interface Group { id: string; name: string }
 interface Learner { id: string; name: string; role: string; totalStudySeconds: number; completedDays: number; currentStreak: number; labsCompleted: number; roadmapCompletionPercent: number }
 interface Snapshot { dateKey: string; entries: { userId: string; name: string; studySeconds: number; completedDays: number; labsCompleted: number; currentStreak: number }[] }

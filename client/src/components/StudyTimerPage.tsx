@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Activity, CircleAlert, Clock3, Pause, Play, RotateCcw, Save, TimerReset } from 'lucide-react';
 
-const apiBase = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
+const apiBase = import.meta.env.DEV ? (import.meta.env.VITE_API_URL ?? 'http://localhost:4000') : '';
 const storageKey = 'cybertrack-study-timer-v1';
 
 interface TimerState {

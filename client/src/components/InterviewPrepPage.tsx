@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { BookOpen, CircleAlert, Plus, Save } from 'lucide-react';
 
-const apiBase = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
+const apiBase = import.meta.env.DEV ? (import.meta.env.VITE_API_URL ?? 'http://localhost:4000') : '';
 interface Question { _id: string; category: string; question: string; custom: boolean; progress: { _id?: string; answer?: string; confidence?: number | null; needsRevision?: boolean; revisionNotes?: string } | null }
 interface Props { authenticated: boolean; onSignIn: () => void }
 

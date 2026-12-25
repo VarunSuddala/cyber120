@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { CircleAlert, ExternalLink, FlaskConical, Plus, Save } from 'lucide-react';
 
-const apiBase = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
+const apiBase = import.meta.env.DEV ? (import.meta.env.VITE_API_URL ?? 'http://localhost:4000') : '';
 interface Lab { _id: string; platform: string; name: string; skillTrack: string; url: string; custom: boolean; progress: { status: string; minutesSpent: number; keyFindings: string; evidenceUrl: string } | null }
 interface Props { authenticated: boolean; onSignIn: () => void }
 

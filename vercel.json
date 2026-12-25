@@ -3,6 +3,7 @@
   "outputDirectory": "client/dist",
   "installCommand": "npm ci",
   "rewrites": [
+    { "source": "/api/(.*)", "destination": "https://cyber120.onrender.com/api/$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
